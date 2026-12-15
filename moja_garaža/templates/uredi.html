@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <title>Uredi avtomobil</title>
+</head>
+<body>
+    <h1>Uredi avtomobil</h1>
+
+    <form method="post">
+        <p>Znamka:
+            <input type="text" name="znamka" value="{{ avto.znamka }}">
+        </p>
+
+        <p>Model:
+            <input type="text" name="model" value="{{ avto.model }}">
+        </p>
+
+        <p>Letnik:
+            <input type="number" name="leto" min="1886" max="2100" step="1"
+    onkeydown="return !['e', 'E', '+', '-', '.'].includes(event.key)">
+        </p>
+
+        <p>Gorivo:
+            <select name="gorivo">
+                <option value="Bencin" {% if avto.gorivo == "Bencin" %}selected{% endif %}>Bencin</option>
+                <option value="Dizel" {% if avto.gorivo == "Dizel" %}selected{% endif %}>Dizel</option>
+                <option value="Hibrid" {% if avto.gorivo == "Hibrid" %}selected{% endif %}>Hibrid</option>
+                <option value="Elektrika" {% if avto.gorivo == "Elektrika" %}selected{% endif %}>Elektrika</option>
+            </select>
+        </p>
+
+        <p>Tip avtomobila:
+            <select name="tip">
+                <option value="Mestni" {% if avto.tip == "Mestni" %}selected{% endif %}>Mestni</option>
+                <option value="Družinski" {% if avto.tip == "Družinski" %}selected{% endif %}>Družinski</option>
+                <option value="Športni" {% if avto.tip == "Športni" %}selected{% endif %}>Športni</option>
+                <option value="Terenski" {% if avto.tip == "Terenski" %}selected{% endif %}>Terenski</option>
+            </select>
+        </p>
+
+        <p>Moč (KM):
+            <input type="number" name="moc" value="{{ avto.moc }}">
+        </p>
+
+        <p>Dodatna oprema (ločena z vejicami):<br>
+            <input type="text" name="oprema" size="60" value="{{ avto.oprema|join(', ') }}">
+        </p>
+
+        {% if napaka %}
+            <p><strong>Napaka:</strong> {{ napaka }}</p>
+        {% endif %}
+
+        <p><button type="submit">Shrani spremembe</button></p>
+    </form>
+
+    <p><a href="/avto/{{ id_avta }}">Prekliči</a></p>
+</body>
+</html>

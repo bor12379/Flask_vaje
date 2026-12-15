@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <title>Moja garaža</title>
+</head>
+<body>
+    <h1>Moja garaža</h1>
+    <p>Na tej strani lahko vodiš svojo zbirko avtomobilov.</p>
+
+    <h2>Dodaj avtomobil</h2>
+    <form method="post">
+        <p>Znamka:
+            <input type="text" name="znamka" placeholder="Npr. BMW">
+        </p>
+
+        <p>Model:
+            <input type="text" name="model" placeholder="Npr. M3">
+        </p>
+
+        <p>Letnik:
+            <input type="number" name="leto" min="1886" max="2100" step="1"
+    onkeydown="return !['e', 'E', '+', '-', '.'].includes(event.key)">
+        </p>
+
+        <p>Gorivo:
+            <select name="gorivo">
+                <option value="Bencin">Bencin</option>
+                <option value="Dizel">Dizel</option>
+                <option value="Hibrid">Hibrid</option>
+                <option value="Elektrika">Elektrika</option>
+            </select>
+        </p>
+
+        <p>Tip avtomobila:
+            <select name="tip">
+                <option value="Mestni">Mestni</option>
+                <option value="Družinski">Družinski</option>
+                <option value="Športni">Športni</option>
+                <option value="Terenski">Terenski</option>
+            </select>
+        </p>
+
+        <p>Moč (KM):
+            <input type="number" name="moc" placeholder="Npr. 150">
+        </p>
+
+        <p>Dodatna oprema (ločena z vejicami):<br>
+            <input type="text" name="oprema" size="60"
+                   placeholder="Kamera, Bluetooth, ogrevani sedeži">
+        </p>
+
+        <p><button type="submit">Dodaj avtomobil</button></p>
+    </form>
+
+    {% if napaka %}
+        <p><strong>Napaka:</strong> {{ napaka }}</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>Moji avtomobili ({{ avtomobili|length }} prikazanih od {{ stevilo }})</h2>
+
+    <form method="get">
+        <p>Filtriraj po tipu:
+            <select name="tip">
+                <option value="">Vsi tipi</option>
+                <option value="Mestni" {% if izbran_tip == "Mestni" %}selected{% endif %}>Mestni</option>
+                <option value="Družinski" {% if izbran_tip == "Družinski" %}selected{% endif %}>Družinski</option>
+                <option value="Športni" {% if izbran_tip == "Športni" %}selected{% endif %}>Športni</option>
+                <option value="Terenski" {% if izbran_tip == "Terenski" %}selected{% endif %}>Terenski</option>
+            </select>
+        </p>
+
+        <p>Išči po znamki ali modelu:
+            <input type="text" name="iskanje" value="{{ iskanje }}">
+        </p>
+
+        <p>Razvrsti:
+            <select name="razvrsti">
+                <option value="znamka" {% if razvrsti == "znamka" %}selected{% endif %}>Po znamki</option>
+                <option value="leto" {% if razvrsti == "leto" %}selected{% endif %}>Po letniku</option>
+                <option value="moc" {% if razvrsti == "moc" %}selected{% endif %}>Po moči</option>
+            </select>
+        </p>
+        <button type="submit">Prikaži</button>
+        <a href="/">Počisti filtre</a>
+    </form>
+
+    {% if avtomobili %}
+        <ul>
+        {% for id_avta in avtomobili %}
+            <li>
+                <a href="/avto/{{ id_avta }}">
+                    {{ avtomobili[id_avta].znamka }} {{ avtomobili[id_avta].model }}
+                </a>
+                – {{ avtomobili[id_avta].leto }}, {{ avtomobili[id_avta].moc }} KM,
+                {{ avtomobili[id_avta].tip }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Ni avtomobilov, ki ustrezajo iskanju.</p>
+    {% endif %}
+</body>
+</html>

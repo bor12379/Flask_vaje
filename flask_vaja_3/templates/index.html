@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator za ure</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf0f8;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .container {
+            background-color: white;
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            color: #1e3c72;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            background-color: #1e3c72;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2a5298;
+        }
+
+        .rezultat {
+            background-color: #eef3ff;
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        li {
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Kalkulator za ure</h1>
+
+    <form action="/calc" method="post">
+
+        Število ur:
+        <br>
+        <input type="number" step="0.01" name="vnos1" required>
+
+        <br>
+
+        Vsota na 1 uro:
+        <br>
+        <input type="number" step="0.01" name="vnos2" required>
+
+        <br><br>
+
+        <button type="submit">Izračunaj ure</button>
+
+    </form>
+
+    <div class="rezultat">
+
+        <h3>Seznam vrednosti:</h3>
+
+        <ul>
+            <li>Število ur: {{vnos1}}</li>
+            <li>Vsota na 1 uro: {{vnos2}} €</li>
+            <li>Končni rezultat: {{rez}} €</li>
+        </ul>
+
+        <h3>{{vnos1}} * {{vnos2}} = {{rez}} €</h3>
+
+    </div>
+
+</div>
+
+</body>
+</html>

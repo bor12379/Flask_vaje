@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ avto.znamka }} {{ avto.model }}</title>
+</head>
+<body>
+    <h1>{{ avto.znamka }} {{ avto.model }}</h1>
+
+    <p>Letnik: {{ avto.leto }}</p>
+    <p>Gorivo: {{ avto.gorivo }}</p>
+    <p>Tip: {{ avto.tip }}</p>
+    <p>Moč: {{ avto.moc }} KM</p>
+
+    <h2>Dodatna oprema</h2>
+    {% if avto.oprema %}
+        <ul>
+        {% for element in avto.oprema %}
+            <li>{{ element }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Dodatna oprema ni vpisana.</p>
+    {% endif %}
+
+    <p><a href="/uredi/{{ id_avta }}">Uredi avtomobil</a></p>
+
+    <form method="post" action="/izbrisi/{{ id_avta }}">
+        <button type="submit">Izbriši avtomobil</button>
+    </form>
+
+    <p><a href="/">Nazaj na začetno stran</a></p>
+</body>
+</html>
